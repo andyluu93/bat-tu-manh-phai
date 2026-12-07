@@ -16,7 +16,7 @@
     "node": ">=20"
   },
   "devDependencies": {
-    "typescript": "^5.8.3"
+    "typescript": "5.8.3"
   },
   "description": "真一盲派八字排盘系统 v2 UI：真一盲派时间边界、大运干支分运、流年流月、第一主功状态重演、根气分层、动态墓库与专业岁运工作台",
   "license": "MIT",

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate SKILL.md YAML frontmatter
+        run: |
+          python3 -c "import yaml" 2>/dev/null || python3 -m pip install --quiet pyyaml
+          python3 - <<'PY'
+          import pathlib, sys, yaml
+
+          text = pathlib.Path("SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+          if not text.startswith("---\n"):
+              sys.exit("SKILL.md must start with YAML frontmatter '---'")
+          end = text.find("\n---\n", 4)
+          if end == -1:
+              sys.exit("SKILL.md is missing closing YAML frontmatter '---'")
+          meta = yaml.safe_load(text[4:end])
+          assert isinstance(meta, dict), "Frontmatter must parse to a YAML mapping"
+          assert meta.get("name") == "bat-tu-manh-phai", f"Unexpected skill name: {meta.get('name')}"
+          desc = meta.get("description")
+          assert isinstance(desc, str) and len(desc.strip()) > 20, "Missing or invalid description"
+          print("SKILL.md frontmatter OK:", meta["name"], f"({len(desc)} chars)")
+          PY
+
+      - name: Syntax-check JavaScript & shell scripts
+        run: |
+          for f in scripts/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+          bash -n scripts/sync_agents.sh
+
+      - name: Run Zhenyi-bazi engine test suite
+        run: npm --prefix engine test
+
+      - name: Run CLI smoke tests
+        run: |
+          node scripts/mangpai_paipan.js \
+            --date "1990-06-15" \
+            --time "12:00" \
+            --gender nam \
+            --city "Hà Nội" \
+            --year 2026 \
+            --liuyue > /dev/null
+          node scripts/mangpai_paipan.js \
+            --date "1993-02-21" \
+            --time "11:30" \
+            --gender nam \
+            --city "Cần Thơ" \
+            --year 2026 \
+            --json > /dev/null
+          if [ -f scripts/render_html_report.js ]; then
+            node scripts/render_html_report.js --schema > /dev/null
+          fi
