@@ -1,4 +1,4 @@
 interface:
   display_name: "Bát Tự Manh Phái Chuyên Sâu"
   short_description: "Lập lá số xác định Zhenyi-bazi v2.0.2 và luận giải Bát Tự Manh Phái thuần tiếng Việt 14 mục (Tân-Chủ, Thể-Dụng, Làm Công, Tượng Pháp, Ứng Kỳ)."
-  default_prompt: "Sử dụng skill bazi-mangpai: chạy công cụ lập lá số scripts/mangpai_paipan.js rồi luận giải chuyên sâu 14 mục thuần tiếng Việt theo Bát Tự Manh Phái."
+  default_prompt: "Sử dụng skill bat-tu-manh-phai: chạy công cụ lập lá số scripts/mangpai_paipan.js rồi luận giải chuyên sâu 14 mục thuần tiếng Việt theo Bát Tự Manh Phái."

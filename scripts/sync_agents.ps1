@@ -1,8 +1,8 @@
 # Non-destructive Cross-Agent Skill Sync Script (Windows NTFS Junctions)
-# Canonical Source: C:\Users\Admin\.agents\skills\bazi-mangpai
+# Canonical Source: C:\Users\Admin\.agents\skills\bat-tu-manh-phai
 
 $ErrorActionPreference = "Stop"
-$source = Join-Path $env:USERPROFILE ".agents\skills\bazi-mangpai"
+$source = Join-Path $env:USERPROFILE ".agents\skills\bat-tu-manh-phai"
 
 if (-not (Test-Path $source)) {
   Write-Error "Canonical skill directory not found: $source"
@@ -29,7 +29,7 @@ foreach ($t in $targets) {
   if (-not (Test-Path $parent)) {
     New-Item -ItemType Directory -Path $parent -Force | Out-Null
   }
-  $dest = Join-Path $parent "bazi-mangpai"
+  $dest = Join-Path $parent "bat-tu-manh-phai"
   if (Test-Path $dest) {
     $item = Get-Item $dest -Force
     $status = if ($item.LinkType -eq "Junction") { "ALREADY_LINKED" } else { "EXISTS_NON_JUNCTION" }

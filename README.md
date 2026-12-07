@@ -1,4 +1,4 @@
-# Bát Tự Manh Phái (`bazi-mangpai`)
+# Bát Tự Manh Phái (`bat-tu-manh-phai`)
 
 AI Agent Skill lập lá số xác định và luận giải **Bát Tự Manh Phái (Tứ Trụ)** thuần tiếng Việt, tích hợp động cơ tính toán offline **`Zhenyi-bazi v2.0.2`** (`BlindJudgmentEngine` & `State Replay`).
 

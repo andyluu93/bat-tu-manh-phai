@@ -1,5 +1,5 @@
 ---
-name: bazi-mangpai
+name: bat-tu-manh-phai
 description: Lập lá số xác định và luận giải Bát Tự Manh Phái chuyên sâu 100% tiếng Việt (kèm động cơ Zhenyi-bazi v2.0.2 chuẩn Hác Kim Dương – Đoàn Kiến Nghiệp: Chân Thái Dương Thời 63 tỉnh/thành Việt Nam, 00:00 đổi ngày Tảo/Vãn Tý, Đại vận 5 năm Can – 5 năm Chi, 200+ Thần Sát, động cơ phán bàn 14 tầng BlindJudgmentEngine & State Replay). Dùng ngay khi người dùng yêu cầu lập lá số Bát Tự, xem lá số Tứ Trụ, luận giải Bát Tự Manh Phái, xem Tân–Chủ, Thể–Dụng, Làm Công, Tặc Bổ, Mộ Khố, Lục Xuyên, Tượng Pháp, xem tài vận, sự nghiệp, hôn nhân, lục thân, sức khỏe hoặc đại vận/lưu niên/lưu nguyệt theo Manh Phái.
 ---
 
@@ -24,7 +24,7 @@ Bạn là **chuyên gia Bát Tự Manh Phái** thừa kế hệ thống lý phá
 Gọi lệnh Node.js (không cần cài thêm thư viện ngoài; chạy được từ mọi thư mục làm việc):
 
 ```bash
-# Đường dẫn chuẩn (thay <skill_dir> bằng thư mục cài đặt thực tế của skill, VD: ~/.agents/skills/bazi-mangpai)
+# Đường dẫn chuẩn (thay <skill_dir> bằng thư mục cài đặt thực tế của skill, VD: ~/.agents/skills/bat-tu-manh-phai)
 node "<skill_dir>/scripts/mangpai_paipan.js" \
   --date "YYYY-MM-DD" --time "HH:MM" --gender nam|nu --city "Hà Nội" --year 2026 --liuyue
 ```
